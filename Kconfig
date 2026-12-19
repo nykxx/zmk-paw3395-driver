@@ -1,0 +1,20 @@
+menuconfig PAW3395
+    bool "PixArt PAW3395 input driver"
+    default y
+    depends on DT_HAS_PIXART_PAW3395_ENABLED
+    select GPIO
+    select SPI
+    select INPUT
+if PAW3395
+config PAW3395_CPI
+    int "Default CPI"
+    range 50 26000
+    default 800
+config PAW3395_LOW_POWER
+    bool "PAW3395 low power mode (otherwise high performance)"
+    default y
+config PAW3395_REPORT_INTERVAL_MS
+    int "Motion sampling interval while active (ms)"
+    range 1 20
+    default 8
+endif

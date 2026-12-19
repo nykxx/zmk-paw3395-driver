@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+description: |
+  専用の4線式SPIバスに接続したPixArt PAW3395光学モーションセンサー。
+  センサーのCSはこのノードに直接指定し、バス側には指定しない。
+compatible: "pixart,paw3395"
+include: spi-device.yaml
+properties:
+  cs-gpios:
+    type: phandle-array
+    required: true
+    description: センサーのNCS（GPIO_ACTIVE_LOW）。通信全体をドライバーが制御する。
+  motion-gpios:
+    type: phandle-array
+    required: true
+    description: モーション割り込み。MCU側での信号の極性を指定する。
+  power-gpios:
+    type: phandle-array
+    description: |
+      センサー電源を切り替える場合の有効化GPIO。フラグは有効化の極性に合わせる。
+      センサーへ常に給電する場合は省略する。
+  off-gpios:
+    type: phandle-array
+    description: |
+      power-gpiosを使う場合は必須。MCUのSCLK、MOSI、MISOのピンを並べる。
+      失敗時は、SPIを停止した後、電源を切る前に、ドライバーがこれらをGPIOから切り離す。
+      GPIOのフラグは0にする。
